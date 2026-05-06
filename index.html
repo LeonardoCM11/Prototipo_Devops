@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Skill<span>Swap</span></div>
+    <button class="btn-green" onclick="abrirModal()">+ Publicar habilidad</button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Ensena lo que sabes.<br><span>Aprende lo que no.</span></h1>
+    <p>Intercambia habilidades con otros estudiantes, sin dinero, solo conocimiento.</p>
+    <div class="hero-btns">
+      <button class="btn-green" onclick="abrirModal()">Ofrecer habilidad</button>
+      <button class="btn-outline" onclick="document.getElementById('habilidades').scrollIntoView({behavior:'smooth'})">Ver habilidades</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><strong>312</strong><span>Estudiantes</span></div>
+    <div class="stat"><strong>89</strong><span>Habilidades</span></div>
+    <div class="stat"><strong>1,240</strong><span>Swaps hechos</span></div>
+    <div class="stat"><strong>4.9</strong><span>Valoracion media</span></div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="main">
+
+    <!-- COMO FUNCIONA -->
+    <br>
+    <p class="section-title">Como funciona?</p>
+    <div class="steps">
+      <div class="step">
+        <h3>1. Publica lo que sabes</h3>
+        <p>Registra tu habilidad: programacion, ingles, gym, musica...</p>
+      </div>
+      <div class="step">
+        <h3>2. Encuentra tu match</h3>
+        <p>Busca a alguien que tenga lo que necesitas y viceversa.</p>
+      </div>
+      <div class="step">
+        <h3>3. Haz el swap</h3>
+        <p>Sin dinero. O usa creditos internos si no es intercambio directo.</p>
+      </div>
+    </div>
+
+    <!-- HABILIDADES -->
+    <div id="habilidades">
+      <p class="section-title">Habilidades disponibles</p>
+      <div class="filters">
+        <input type="text" id="busqueda" placeholder="Buscar habilidad..." oninput="filtrar()" />
+        <button class="filter-btn active" onclick="setCategoria(this,'todos')">Todos</button>
+        <button class="filter-btn" onclick="setCategoria(this,'tech')">Tech</button>
+        <button class="filter-btn" onclick="setCategoria(this,'idiomas')">Idiomas</button>
+        <button class="filter-btn" onclick="setCategoria(this,'arte')">Arte</button>
+        <button class="filter-btn" onclick="setCategoria(this,'salud')">Salud</button>
+      </div>
+      <div class="cards" id="grid"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Hecho para estudiantes &nbsp;·&nbsp; <span>SkillSwap</span> &nbsp;·&nbsp; 2025
+  </footer>
+
+  <!-- MODAL -->
+  <div class="overlay" id="overlay" onclick="cerrarSiAfuera(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Publicar habilidad</h2>
+        <button class="close-btn" onclick="cerrarModal()">X</button>
+      </div>
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" id="f-nombre" placeholder="Ej. Ana Garcia" />
+      </div>
+      <div class="form-group">
+        <label>Que puedes ensensar?</label>
+        <input type="text" id="f-ofrece" placeholder="Ej. Python, ingles, guitarra..." />
+      </div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="f-categoria">
+          <option value="tech">Tech / Programacion</option>
+          <option value="idiomas">Idiomas</option>
+          <option value="arte">Arte / Diseno</option>
+          <option value="salud">Salud / Fitness</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Que quieres aprender?</label>
+        <input type="text" id="f-quiere" placeholder="Ej. ingles, gym, diseno..." />
+      </div>
+      <div class="form-group">
+        <label>Modalidad</label>
+        <select id="f-modalidad">
+          <option>Online (videollamada)</option>
+          <option>Presencial</option>
+          <option>Chat / asincrono</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Descripcion corta</label>
+        <textarea id="f-desc" rows="2" placeholder="Cuentanos un poco mas..."></textarea>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-outline" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn-green" onclick="publicar()">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
